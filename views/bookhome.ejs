@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Books</title>
+
+    <style>
+      body {
+        font-family: "Poppins", sans-serif;
+        background: #e8f0fe;
+        margin: 0;
+        padding: 20px;
+      }
+
+      h1 {
+        color: #3d6db4;
+        margin-bottom: 20px;
+      }
+
+      table {
+        border-collapse: collapse;
+        width: 80%;
+        background: #fff;
+        border-radius: 10px;
+        overflow: hidden;
+        box-shadow: 0px 0px 12px rgba(0, 0, 0, 0.1);
+      }
+
+      th {
+        background: #3d6db4;
+        color: white;
+        padding: 12px;
+        font-size: 16px;
+      }
+
+      td {
+        padding: 10px;
+        border-bottom: 1px solid #eee;
+      }
+
+      tr:hover {
+        background: #f1f7ff;
+      }
+
+      input {
+        padding: 8px;
+        width: 220px;
+        border-radius: 6px;
+        border: 1px solid #7baaf7;
+      }
+
+      button {
+        padding: 10px 25px;
+        background: #3d6db4;
+        border: none;
+        color: white;
+        font-weight: bold;
+        border-radius: 8px;
+      }
+
+      button:hover {
+        background: #3d6db4;
+      }
+
+      a {
+        color: white;
+        padding: 7px 14px;
+        border-radius: 6px;
+        text-decoration: none;
+      }
+
+      .delete-btn {
+        background: #d32f2f;
+      }
+      .edit-btn {
+        background: #2e7d32;
+      }
+
+      .delete-btn:hover {
+        background: #b71c1c;
+      }
+      .edit-btn:hover {
+        background: #1b5e20;
+      }
+
+      .form-box {
+        width: 80%;
+        padding: 20px;
+        background: white;
+        border-radius: 12px;
+        margin-bottom: 25px;
+        box-shadow: 0 0 12px rgba(0, 0, 0, 0.08);
+      }
+    </style>
+  </head>
+  <body>
+    <center>
+      <h1>
+        <u><b>Create New Book</b></u>
+      </h1>
+
+      <form method="POST" action="/createBook">
+        <table border="2">
+          <tr>
+            <td><label>Book Name:</label></td>
+            <td>
+              <input
+                name="bookName"
+                type="text"
+                placeholder="Enter book name"
+              />
+            </td>
+          </tr>
+
+          <tr>
+            <td><label>Author:</label></td>
+            <td>
+              <input
+                name="author"
+                type="text"
+                placeholder="Enter author name"
+              />
+            </td>
+          </tr>
+
+          <tr>
+            <td><label>Price:</label></td>
+            <td>
+              <input name="price" type="number" placeholder="Enter price" />
+            </td>
+          </tr>
+
+          <tr>
+            <td><label>Category:</label></td>
+            <td>
+              <input name="category" type="text" placeholder="Enter category" />
+            </td>
+          </tr>
+
+          <tr>
+            <td><label>Description:</label></td>
+            <td>
+              <input
+                name="description"
+                type="text"
+                placeholder="Enter description"
+              />
+            </td>
+          </tr>
+
+          <tr>
+            <td colspan="2" align="center">
+              <button type="submit">Submit</button>
+            </td>
+          </tr>
+        </table>
+      </form>
+
+      <table style="margin-top: 20px" border="2">
+        <thead>
+          <th>ID</th>
+          <th>Book Name</th>
+          <th>Author</th>
+          <th>Price</th>
+          <th>Category</th>
+          <th>Description</th>
+          <th colspan="2">Actions</th>
+        </thead>
+
+        <tbody>
+          <% books.map((book, index) => { %>
+          <tr>
+            <td><%= index + 1 %></td>
+            <td><%= book.bookName %></td>
+            <td><%= book.author %></td>
+            <td><%= book.price %></td>
+            <td><%= book.category %></td>
+            <td><%= book.description %></td>
+
+            <td><a href="/deleteBook?id=<%= book.id %>">Delete</a></td>
+            <td><a href="/editBook?id=<%= book.id %>">Edit</a></td>
+          </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </center>
+  </body>
+</html>
